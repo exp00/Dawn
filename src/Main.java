@@ -22,14 +22,19 @@ public class Main {
             random.mapGenerate(exp);
             while(GameActive) {
                 exp.CurrentMap();
-                System.out.print("1)Left2)Right3)Up4)Down");
-                temporary = sc.nextInt();
-                exp.Movement(temporary);
+                System.out.println("1)Left 2)Right 3)Up 4)Down");
+                exp.Movement();
+                System.out.println("===========================");
                 GameActive = exp.Ending();
             }
-            System.out.print("Retry? 1)Yes 2)No");
+            System.out.println("Retry? 1)Yes 2)No");
             temporary = sc.nextInt();
-            if(temporary == 2){break;}
+            if(temporary == 2){
+                System.out.println("===========================");
+                System.out.println("          GOODBYE");
+                System.out.println("===========================");
+                break;
+            }
         }
 
     }

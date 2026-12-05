@@ -1,4 +1,7 @@
+import java.util.Scanner;
+
 public class Expedition{
+    Scanner sc = new Scanner(System.in);
     int Relic1;
     int Relic2;
     int Relic3;
@@ -18,7 +21,7 @@ public class Expedition{
 
     void CurrentMap(){
         System.out.println("===========================");
-        System.out.println("Energy:" + MaxEnergy + "/" + Energy + "   Relics: 3/" + Collected_Relics);
+        System.out.println("Energy:" + MaxEnergy + "/" + Energy + "  Relics: 3/" + Collected_Relics);
         for (int i = 0; i <= row; i++) {
             System.out.print("    ");
             for (int j = 0; j <= collum; j++) {
@@ -40,24 +43,26 @@ public class Expedition{
         System.out.println("===========================");
     }
 
-    void Movement(int a){
+    void Movement(){
         while(true) {
+            int a = sc.nextInt();
             if (a == 1) {
                 if (posX - 1 >= 0) {posX--;break;}
                 else {System.out.println("Invalid Move");}
             }
-            if (a == 2) {
-                if (posX + 1 <= row) {posX++;break;}
+            else if (a == 2) {
+                if (posX + 1 <= collum) {posX++;break;}
                 else {System.out.println("Invalid Move");}
             }
-            if (a == 3) {
+            else if (a == 3) {
                 if (posY - 1 >= 0) {posY--;break;}
                 else {System.out.println("Invalid Move");}
             }
-            if (a == 4) {
-                if (posY - 1 <= collum) {posY++;break;}
+            else if (a == 4) {
+                if (posY + 1 <= row) {posY++;break;}
                 else {System.out.println("Invalid Move");}
             }
+            else {System.out.println("Invalid Command");}
         }
         if(map[posY][posX] == Relic1){Collected_Relics++;Relic1=-2;}
         if(map[posY][posX] == Relic2){Collected_Relics++;Relic2=-2;}
@@ -71,16 +76,26 @@ public class Expedition{
 
     boolean Ending(){
         if(Energy<=0){
-            System.out.print("=============");
-            System.out.print(" ENDED RESULT UNKOWN ");
-            System.out.println("=============");
+            System.out.println("===========================");
+            System.out.println("           DEFEAT");
+            System.out.println("       Score = "+Collected_Relics*100);
+            System.out.println("===========================");
             return(false);
         }
         if(map[posY][posX]==Exit){
-            System.out.print("=============");
-            System.out.print(" ENDED RESULT Left ");
-            System.out.println("=============");
-            return(false);
+            if(Collected_Relics==3){
+                System.out.println("===========================");
+                System.out.println("         VICTORY");
+                System.out.println("      Score = "+Collected_Relics*100+Energy*5);
+                System.out.println("===========================");
+                return(false);
+            } else {
+                System.out.println("===========================");
+                System.out.println("         ABANDONED");
+                System.out.println("       Score = "+Collected_Relics*100+Energy*5);
+                System.out.println("===========================");
+                return(false);
+            }
         }
         return(true);
     }
@@ -101,6 +116,7 @@ public class Expedition{
         this.map = new int[row+1][collumn+1];
         posX = 0;
         posY = 0;
+        Collected_Relics = 0;
     }
 
     void GetMap(int map,int i,int j){
