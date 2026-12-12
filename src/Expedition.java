@@ -1,21 +1,13 @@
 import java.util.Random;
 
 public class Expedition{
-    int Relic1;
-    int Relic2;
-    int Relic3;
-    int Hazard1;
-    int Hazard2;
-    int Hazard3;
-    int Cache;
-    int Exit;
     int Energy;
     int MaxEnergy;
     int row;
-    int collum;
+    int column;
     int posX;
     int posY;
-    int[][] map;
+    char[][] map;
     int Collected_Relics;
     boolean GameActive = false;
 
@@ -32,106 +24,79 @@ public class Expedition{
     }
 
     void CurrentTile(){
-        if(map[posY][posX] == Relic1){Collected_Relics++;Relic1=-2;}
-        if(map[posY][posX] == Relic2){Collected_Relics++;Relic2=-2;}
-        if(map[posY][posX] == Relic3){Collected_Relics++;Relic3=-2;}
-        if(map[posY][posX] == Hazard1){Energy=Energy-2;}
-        if(map[posY][posX] == Hazard2){Energy=Energy-2;}
-        if(map[posY][posX] == Hazard3){Energy=Energy-2;}
-        if(map[posY][posX] == Cache){Energy=Energy+5;Cache=-2;}
+        if(map[posY][posX] == 'R'){Collected_Relics++;map[posY][posX]='.';}
+        if(map[posY][posX] == 'H'){Energy=Energy-2;}
+        if(map[posY][posX] == 'C'){Energy=Energy+5;map[posY][posX]='.';}
         Energy = Energy - 1;
     }
 
 
-    void GetStuff(int Relic1, int Relic2, int Relic3, int Hazard1, int Hazard2, int Hazard3, int Cache, int Exit,int Energy,int row,int collumn){
-        this.Relic1=Relic1;
-        this.Relic2=Relic2;
-        this.Relic3=Relic3;
-        this.Hazard1=Hazard1;
-        this.Hazard2=Hazard2;
-        this.Hazard3=Hazard3;
-        this.Cache=Cache;
-        this.Exit=Exit;
+    void GetStuff(int Energy,int row,int column){
         this.Energy=Energy;
         MaxEnergy=Energy;
         this.row =row;
-        this.collum=collumn;
-        this.map = new int[row+1][collumn+1];
+        this.column=column;
+        this.map = new char[row+1][column+1];
         posX = 0;
         posY = 0;
         Collected_Relics = 0;
     }
 
-    void GetMap(int map,int i,int j){
-        this.map[i][j] = map;
-    }
+    void GetMap(char map,int i,int j){this.map[i][j] = map;}
 
     void mapGenerate(){
         int row = r(12, 5);
         int collum = r(12, 5);
         int Energy = 4 * row * collum;
-        int[][] map = new int [row+1][collum+1];
-        int temporary = 1;
+        char[][] map = new char[row+1][collum+1];
         for (int i = 0; i <= row; i++) {
             for (int j = 0; j <= collum; j++) {
-                map[i][j] = temporary;
-                temporary++;
+                map[i][j] = '.';
             }
         }
 
-        int Relic1 = r(row*collum,2);
-        int Relic2 = r(row*collum,2);
-        int Relic3 = r(row*collum,2);
-        while(true){
-            if(Relic1==Relic2){Relic2 = r(row*collum,2);continue;}
-            if(Relic1==Relic3){Relic3 = r(row*collum,2);continue;}
-            if(Relic2==Relic3){Relic3 = r(row*collum,2);continue;}
-            break;
+        map[0][0] = 'S';
+
+        int c = 0;
+        while(c < 3){
+            int a = r(row+1,0);
+            int b = r(collum+1,0);
+            if (map[a][b] == '.'){
+                map[a][b] = 'R';
+                c++;
+            }
         }
 
-        int Hazard1 = r(row*collum,2);
-        int Hazard2 = r(row*collum,2);
-        int Hazard3 = r(row*collum,2);
-        while(true){
-            if(Hazard1==Hazard2){Hazard2 = r(row*collum,2);continue;}
-            if(Hazard1==Hazard3){Hazard3 = r(row*collum,2);continue;}
-            if(Hazard2==Hazard3){Hazard3 = r(row*collum,2);continue;}
-            if(Hazard1==Relic1){Hazard1 = r(row*collum,2);continue;}
-            if(Hazard1==Relic2){Hazard1 = r(row*collum,2);continue;}
-            if(Hazard1==Relic3){Hazard1 = r(row*collum,2);continue;}
-            if(Hazard2==Relic1){Hazard2 = r(row*collum,2);continue;}
-            if(Hazard2==Relic2){Hazard2 = r(row*collum,2);continue;}
-            if(Hazard2==Relic3){Hazard2 = r(row*collum,2);continue;}
-            if(Hazard3==Relic1){Hazard3 = r(row*collum,2);continue;}
-            if(Hazard3==Relic2){Hazard3 = r(row*collum,2);continue;}
-            if(Hazard3==Relic3){Hazard3 = r(row*collum,2);continue;}
-            break;
+        c = 0;
+
+        while(c < 3){
+            int a = r(row+1,0);
+            int b = r(collum+1,0);
+            if (map[a][b] == '.'){
+                map[a][b] = 'H';
+                c++;
+            }
         }
 
-        int Exit = r(row*collum,2);
         while(true){
-            if(Exit==Hazard1){Exit = r(row*collum,2);continue;}
-            if(Exit==Hazard2){Exit = r(row*collum,2);continue;}
-            if(Exit==Hazard3){Exit = r(row*collum,2);continue;}
-            if(Exit==Relic1){Exit = r(row*collum,2);continue;}
-            if(Exit==Relic2){Exit = r(row*collum,2);continue;}
-            if(Exit==Relic3){Exit = r(row*collum,2);continue;}
-            break;
+            int a = r(row+1,0);
+            int b = r(collum+1,0);
+            if (map[a][b] == '.'){
+                map[a][b] = 'X';
+                break;
+            }
         }
 
-        int Cache = r(row*collum,2);
         while(true){
-            if(Cache==Hazard1){Cache = r(row*collum,2);continue;}
-            if(Cache==Hazard2){Cache = r(row*collum,2);continue;}
-            if(Cache==Hazard3){Cache = r(row*collum,2);continue;}
-            if(Cache==Relic1){Cache = r(row*collum,2);continue;}
-            if(Cache==Relic2){Cache = r(row*collum,2);continue;}
-            if(Cache==Relic3){Cache = r(row*collum,2);continue;}
-            if(Cache==Exit){Cache = r(row*collum,2);continue;}
-            break;
+            int a = r(row+1,0);
+            int b = r(collum+1,0);
+            if (map[a][b] == '.'){
+                map[a][b] = 'C';
+                break;
+            }
         }
-        map[0][0] = 0;
-        GetStuff(Relic1,Relic2,Relic3,Hazard1,Hazard2,Hazard3,Cache,Exit,Energy,row,collum);
+
+        GetStuff(Energy,row,collum);
         for(int i=0;i<=row;i++){
             for(int j=0;j<=collum;j++){
                 GetMap(map[i][j],i,j);
