@@ -1,7 +1,4 @@
-import java.util.Objects;
 import java.util.Scanner;
-
-import static javax.swing.text.html.HTML.Attribute.N;
 
 public class Main {
     static Expedition exp = new Expedition();
@@ -13,79 +10,136 @@ public class Main {
         System.out.println("1)New Game      2)Exit Game");
         System.out.println("===========================");
         System.out.println("     Turning on capslock"+"\n"+"        recommended");
-        System.out.println("    You can always type "+"\n"+"          'HELP'"+"\n"+"       for commands");
+        System.out.println("    You can always type "+"\n"+"          'help'"+"\n"+"       for commands");
         System.out.println("===========================");
-        int temporary = sc.nextInt();
-        if (temporary == 2) {
-            System.out.println("===========================");
-            System.out.println("          GOODBYE");
-            System.out.println("===========================");
-            return;
+        while (true) {
+            String temporary = sc.next();
+            if (temporary.equals("2")) {
+                System.out.println("===========================");
+                System.out.println("          GOODBYE");
+                System.out.println("===========================");
+                return;
+            } else if (temporary.equals("1")){break;}
+            Command(temporary);
         }
         System.out.println("===========================");
         System.out.println("    Generating the map");
-        exp.gameOn();
+
+        exp.setGameActive(true);
+        while(exp.isGameActive()){
+            exp.mapGenerate();
+            while(Ending()) {
+                CurrentMap();
+                Movement_Command();
+                exp.CurrentTile();
+            }
+        }
     }
 
     static void CurrentMap(){
         System.out.println("===========================");
-        System.out.println("Energy:" + exp.MaxEnergy + "/" + exp.Energy + "  Relics: 3/" + exp.Collected_Relics);
-        for (int i = 0; i <= exp.row; i++) {
+        System.out.println("Energy:" + exp.getMaxEnergy() + "/" + exp.getEnergy() + "  Relics: 3/" + exp.getCollected_Relics());
+        for (int i = 0; i <= exp.getRow(); i++) {
             System.out.print("    ");
-            for (int j = 0; j <= exp.column; j++) {
+            for (int j = 0; j <= exp.getColumn(); j++) {
                 System.out.print(" ");
-                if (i == exp.posY && j == exp.posX) {System.out.print("@");}
-                else{System.out.print(exp.map[i][j]);}
+                if (i == exp.getPosY() && j == exp.getPosX()) {System.out.print("@");}
+                else{System.out.print(exp.getMap()[i][j]);}
                 }
                 System.out.print("\n");
             }
         System.out.println("===========================");
     }
-    static void Movement() {
+
+    static void Movement_Command() {
         Scanner sc = new Scanner(System.in);
-        System.out.println("A)Left D)Right W)Up S)Down");
+        System.out.println("L)Left R)Right U)Up D)Down");
         System.out.println("===========================");
         while (true) {
             String a = sc.next();
-            if (Objects.equals(a, "A")) {
-                if (exp.posX - 1 >= 0) {exp.posX--;break;}
+            if (a.equals("L")) {
+                if (exp.getPosX() - 1 >= 0) {exp.setPosX(exp.getPosX()-1);break;}
                 else {System.out.println("Invalid Move");}}
-            else if (Objects.equals(a, "D")) {
-                if (exp.posX + 1 <= exp.column) {exp.posX++;break;}
+            else if (a.equals("R")) {
+                if (exp.getPosX() + 1 <= exp.getColumn()) {exp.setPosX(exp.getPosX()+1);break;}
                 else {System.out.println("Invalid Move");}}
-            else if (Objects.equals(a, "W")) {
-                if (exp.posY - 1 >= 0) {exp.posY--;break;}
+            else if (a.equals("U")) {
+                if (exp.getPosY() - 1 >= 0) {exp.setPosY(exp.getPosY()-1);break;}
                 else {System.out.println("Invalid Move");}}
-            else if (Objects.equals(a, "S")) {
-                if (exp.posY + 1 <= exp.row) {exp.posY++;break;}
+            else if (a.equals("D")) {
+                if (exp.getPosY() + 1 <= exp.getRow()) {exp.setPosY(exp.getPosY()+1);break;}
                 else {System.out.println("Invalid Move");}}
-            else {System.out.println("Invalid Command");}
+            Command(a);
+        }
+    }
+
+    static void Command(String a){
+        Scanner sc = new Scanner(System.in);
+        while(true) {
+            if (a.equals("help")) {
+                System.out.println("U D L R status map help quit");
+            } else if (a.equals("status")) {
+                if (exp.isGameActive()) {
+                    System.out.println("ACTIVE");
+                } else {
+                    if (exp.getStatus() == 0){System.out.println("NOT_STARTED");}
+                    else if (exp.getStatus() == 1){System.out.println("VICTORY");}
+                    else if (exp.getStatus() == 2){System.out.println("DEFEAT");}
+                    else if (exp.getStatus() == 3){System.out.println("ABANDONED");}
+                }
+            } else if (a.equals("map")) {
+                if (exp.isGameActive()){System.out.println("===========================");
+                    for (int i = 0; i <= exp.getRow(); i++) {
+                        System.out.print("    ");
+                        for (int j = 0; j <= exp.getColumn(); j++) {
+                            System.out.print(" ");
+                            {System.out.print(exp.getMap()[i][j]);}
+                        }
+                        System.out.print("\n");
+                    }
+                    System.out.println("===========================");
+                } else {
+                    System.out.println("No Map");
+                }
+            } else if (a.equals("quit")) {
+                System.out.println("===========================");
+                System.out.println("          GOODBYE");
+                System.out.println("===========================");
+                System.exit(0);
+            } else {System.out.println("Invalid Command");}
+            break;
         }
     }
 
     static boolean Ending() {
-        if (exp.Energy <= 0) {
+        if (exp.getEnergy() <= 0) {
             System.out.println("===========================");
             System.out.println("           DEFEAT");
-            System.out.println("       Score = " + (exp.Collected_Relics * 100));
+            System.out.println("       Score = " + (exp.getCollected_Relics() * 100));
             System.out.println("===========================");
-            exp.GameActive = retry();
+            exp.setStatus(2);
+            exp.setGameActive(false);
+            exp.setGameActive(retry());
             return(false);
         }
-        if (exp.map[exp.posY][exp.posX] == 'X') {
-            if (exp.Collected_Relics == 3) {
+        if (exp.getMap()[exp.getPosY()][exp.getPosX()] == 'X') {
+            if (exp.getCollected_Relics() == 3) {
                 System.out.println("===========================");
                 System.out.println("         VICTORY");
-                System.out.println("      Score = " + ((exp.Collected_Relics * 100) + (exp.Energy * 5)));
+                System.out.println("      Score = " + ((exp.getCollected_Relics() * 100) + (exp.getEnergy() * 5)));
                 System.out.println("===========================");
-                exp.GameActive = retry();
+                exp.setStatus(1);
+                exp.setGameActive(false);
+                exp.setGameActive(retry());
                 return(false);
             } else {
                 System.out.println("===========================");
                 System.out.println("         ABANDONED");
-                System.out.println("       Score = " + ((exp.Collected_Relics * 100) + (exp.Energy * 5)));
+                System.out.println("       Score = " + ((exp.getCollected_Relics() * 100) + (exp.getEnergy() * 5)));
                 System.out.println("===========================");
-                exp.GameActive = retry();
+                exp.setStatus(3);
+                exp.setGameActive(false);
+                exp.setGameActive(retry());
                 return(false);
             }
         }
@@ -95,13 +149,17 @@ public class Main {
     static boolean retry(){
         Scanner sc = new Scanner(System.in);
         System.out.println("===========================");
-        System.out.println("Retry? 1)Yes 2)No");
-        int temporary = sc.nextInt();
-        if (temporary == 2) {
-            System.out.println("===========================");
-            System.out.println("          GOODBYE");
-            System.out.println("===========================");
-            return(false);
+        System.out.println("Retry? Y)Yes N)No");
+        String temporary = sc.next();
+        while(true) {
+            if (temporary.equals("N")) {
+                System.out.println("===========================");
+                System.out.println("          GOODBYE");
+                System.out.println("===========================");
+                return (false);
+            } else if (temporary.equals("Y")){break;}
+            Command(temporary);
+            temporary = sc.next();
         }
         return(true);
     }

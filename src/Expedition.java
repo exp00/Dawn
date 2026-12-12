@@ -1,26 +1,95 @@
 import java.util.Random;
 
 public class Expedition{
-    int Energy;
-    int MaxEnergy;
-    int row;
-    int column;
-    int posX;
-    int posY;
-    char[][] map;
-    int Collected_Relics;
-    boolean GameActive = false;
+    private int Energy;
+    private int MaxEnergy;
+    private int row;
+    private int column;
+    private int posX;
+    private int posY;
+    private char[][] map;
+    private int Collected_Relics;
+    private boolean GameActive = false;
+    private int Status = 0;
 
-    void gameOn(){
-        GameActive = true;
-        while(GameActive) {
-            mapGenerate();
-            while(Main.Ending()) {
-                Main.CurrentMap();
-                Main.Movement();
-                CurrentTile();
-            }
-        }
+    public int getStatus() {
+        return Status;
+    }
+
+    public void setStatus(int status) {
+        Status = status;
+    }
+
+    public void setMaxEnergy(int maxEnergy) {
+        MaxEnergy = maxEnergy;
+    }
+
+    public void setRow(int row) {
+        this.row = row;
+    }
+
+    public void setColumn(int column) {
+        this.column = column;
+    }
+
+    public void setPosX(int posX) {
+        this.posX = posX;
+    }
+
+    public void setPosY(int posY) {
+        this.posY = posY;
+    }
+
+    public void setMap(char[][] map) {
+        this.map = map;
+    }
+
+    public void setCollected_Relics(int collected_Relics) {
+        Collected_Relics = collected_Relics;
+    }
+
+    public void setEnergy(int energy) {
+        Energy = energy;
+    }
+
+    public char[][] getMap() {
+        return map;
+    }
+
+    public int getCollected_Relics() {
+        return Collected_Relics;
+    }
+
+    public int getColumn() {
+        return column;
+    }
+
+    public int getEnergy() {
+        return Energy;
+    }
+
+    public int getMaxEnergy() {
+        return MaxEnergy;
+    }
+
+    public int getPosX() {
+        return posX;
+    }
+
+    public int getPosY() {
+        return posY;
+    }
+
+    public int getRow() {
+        return row;
+    }
+
+    public boolean isGameActive() {
+        return GameActive;
+    }
+
+    public void setGameActive(boolean gameActive) {
+        GameActive = gameActive;
     }
 
     void CurrentTile(){
@@ -54,9 +123,7 @@ public class Expedition{
                 map[i][j] = '.';
             }
         }
-
         map[0][0] = 'S';
-
         int c = 0;
         while(c < 3){
             int a = r(row+1,0);
@@ -66,9 +133,7 @@ public class Expedition{
                 c++;
             }
         }
-
         c = 0;
-
         while(c < 3){
             int a = r(row+1,0);
             int b = r(collum+1,0);
@@ -77,7 +142,6 @@ public class Expedition{
                 c++;
             }
         }
-
         while(true){
             int a = r(row+1,0);
             int b = r(collum+1,0);
@@ -86,7 +150,6 @@ public class Expedition{
                 break;
             }
         }
-
         while(true){
             int a = r(row+1,0);
             int b = r(collum+1,0);
@@ -95,7 +158,6 @@ public class Expedition{
                 break;
             }
         }
-
         GetStuff(Energy,row,collum);
         for(int i=0;i<=row;i++){
             for(int j=0;j<=collum;j++){
