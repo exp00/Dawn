@@ -9,17 +9,16 @@ public class Main {
         System.out.println("        MAIN  MENU");
         System.out.println("1)New Game      2)Exit Game");
         System.out.println("===========================");
-        System.out.println("     Turning on capslock"+"\n"+"        recommended");
         System.out.println("    You can always type "+"\n"+"          'help'"+"\n"+"       for commands");
         System.out.println("===========================");
         while (true) {
             String temporary = sc.next();
-            if (temporary.equals("2")) {
+            if (temporary.equalsIgnoreCase("2")) {
                 System.out.println("===========================");
                 System.out.println("          GOODBYE");
                 System.out.println("===========================");
                 return;
-            } else if (temporary.equals("1")){break;}
+            } else if (temporary.equalsIgnoreCase("1")){break;}
             Command(temporary);
         }
         System.out.println("===========================");
@@ -56,17 +55,17 @@ public class Main {
         System.out.println("L)Left R)Right U)Up D)Down");
         System.out.println("===========================");
         while (true) {
-            String a = sc.next();
-            if (a.equals("L")) {
+            String a = sc.next().trim();
+            if (a.equalsIgnoreCase("L")) {
                 if (exp.getPosX() - 1 >= 0) {exp.setPosX(exp.getPosX()-1);break;}
                 else {System.out.println("Invalid Move");}}
-            else if (a.equals("R")) {
+            else if (a.equalsIgnoreCase("R")) {
                 if (exp.getPosX() + 1 <= exp.getColumn()) {exp.setPosX(exp.getPosX()+1);break;}
                 else {System.out.println("Invalid Move");}}
-            else if (a.equals("U")) {
+            else if (a.equalsIgnoreCase("U")) {
                 if (exp.getPosY() - 1 >= 0) {exp.setPosY(exp.getPosY()-1);break;}
                 else {System.out.println("Invalid Move");}}
-            else if (a.equals("D")) {
+            else if (a.equalsIgnoreCase("D")) {
                 if (exp.getPosY() + 1 <= exp.getRow()) {exp.setPosY(exp.getPosY()+1);break;}
                 else {System.out.println("Invalid Move");}}
             Command(a);
@@ -76,9 +75,9 @@ public class Main {
     static void Command(String a){
         Scanner sc = new Scanner(System.in);
         while(true) {
-            if (a.equals("help")) {
+            if (a.equalsIgnoreCase("help")) {
                 System.out.println("U D L R status map help quit");
-            } else if (a.equals("status")) {
+            } else if (a.equalsIgnoreCase("status")) {
                 if (exp.isGameActive()) {
                     System.out.println("ACTIVE");
                 } else {
@@ -87,7 +86,7 @@ public class Main {
                     else if (exp.getStatus() == 2){System.out.println("DEFEAT");}
                     else if (exp.getStatus() == 3){System.out.println("ABANDONED");}
                 }
-            } else if (a.equals("map")) {
+            } else if (a.equalsIgnoreCase("map")) {
                 if (exp.isGameActive()){System.out.println("===========================");
                     for (int i = 0; i <= exp.getRow(); i++) {
                         System.out.print("    ");
@@ -101,7 +100,7 @@ public class Main {
                 } else {
                     System.out.println("No Map");
                 }
-            } else if (a.equals("quit")) {
+            } else if (a.equalsIgnoreCase("quit")) {
                 System.out.println("===========================");
                 System.out.println("          GOODBYE");
                 System.out.println("===========================");
@@ -152,14 +151,14 @@ public class Main {
         System.out.println("Retry? Y)Yes N)No");
         String temporary = sc.next();
         while(true) {
-            if (temporary.equals("N")) {
+            if (temporary.equalsIgnoreCase("N")) {
                 System.out.println("===========================");
                 System.out.println("          GOODBYE");
                 System.out.println("===========================");
                 return (false);
-            } else if (temporary.equals("Y")){break;}
+            } else if (temporary.equalsIgnoreCase("Y")){break;}
             Command(temporary);
-            temporary = sc.next();
+            temporary = sc.next().trim();
         }
         return(true);
     }
