@@ -2,6 +2,7 @@ import java.util.Scanner;
 
 public class Main {
     static Expedition exp = new Expedition();
+    static ResultStore rs = new ResultStore();
     public static void main(String[] arg) {
         Scanner sc = new Scanner(System.in);
         System.out.println("===========================");
@@ -123,9 +124,23 @@ public class Main {
         }
         if (exp.getMap()[exp.getPosY()][exp.getPosX()] == 'X') {
             if (exp.getCollected_Relics() == 3) {
+                Scanner sc = new Scanner(System.in);
+                rs.setWinningScore((exp.getCollected_Relics() * 100) + (exp.getEnergy() * 5));
+                System.out.println(rs.getWinningScore());
+                System.out.println("Do you want to save your current score?");
+                System.out.println("Y)Yes N)No");
+                String a = sc.next();
+                if (a.equalsIgnoreCase("Y")){
+                    System.out.print("Your name : ");
+                    a = sc.next();
+                    rs.EnterScore(a);
+                }
+                rs.ChangeHighestScore();
                 System.out.println("===========================");
                 System.out.println("         VICTORY");
-                System.out.println("      Score = " + ((exp.getCollected_Relics() * 100) + (exp.getEnergy() * 5)));
+                System.out.println("      Score = " + rs.getWinningScore());
+                System.out.println("Highest Score Holder = "+ rs.getHighestScoreHolder());
+                System.out.println("    Highest Score = "+ rs.getHighestScore());
                 System.out.println("===========================");
                 exp.setStatus(1);
                 exp.setGameActive(false);

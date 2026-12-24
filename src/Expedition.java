@@ -12,13 +12,9 @@ public class Expedition{
     private boolean GameActive = false;
     private int Status = 0;
 
-    public int getStatus() {
-        return Status;
-    }
+    public int getStatus() {return Status;}
 
-    public void setStatus(int status) {
-        Status = status;
-    }
+    public void setStatus(int status) {Status = status;}
 
     public void setMaxEnergy(int maxEnergy) {
         MaxEnergy = maxEnergy;
